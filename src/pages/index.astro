@@ -1,6 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import {
+  DISPLAY_NAME,
   SUB_TITLE,
   BIO_TEXT,
   BIO_ITEMS,
@@ -16,9 +17,14 @@ import Portfolio from "../assets/portfolio.jpeg";
 ---
 
 <Layout>
-  <div class="flex items-center">
-    <div>
-      <h2 class="mt-0">{SUB_TITLE}</h2>
+  <div class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4">
+    <h1 class="col-span-2 mb-3 mt-0 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-lg leading-tight sm:col-span-1 md:gap-x-3 md:text-3xl">
+      <span>{DISPLAY_NAME}</span>
+      <span class="whitespace-nowrap text-sm font-medium text-zinc-600 md:text-lg">
+        {SUB_TITLE}
+      </span>
+    </h1>
+    <div class="col-start-1 row-start-2">
       <p>{BIO_TEXT}</p>
       <p class="leading-5">
         {
@@ -32,12 +38,11 @@ import Portfolio from "../assets/portfolio.jpeg";
         }
       </p>
     </div>
-    <div class="grow"></div>
-    <div class="sm:mr-10">
+    <div class="col-start-2 row-start-2 sm:row-span-2 sm:row-start-1 sm:mr-10">
       <Image
         src={Portfolio}
         alt="Portfolio"
-        class="mb-0 mt-3 aspect-square max-h-40 max-w-40 rounded-full object-cover"
+        class="my-0 size-20 rounded-full object-cover sm:size-40"
       />
     </div>
   </div>
