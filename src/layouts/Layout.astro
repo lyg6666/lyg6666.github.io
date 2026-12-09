@@ -2,7 +2,7 @@
 import Topbar from "../components/Topbar.astro";
 import Footer from "../components/Footer.astro";
 import "../global.css";
-import { NAME } from "../lib/consts";
+import { DISPLAY_NAME } from "../lib/consts";
 ---
 
 <!doctype html>
@@ -15,7 +15,7 @@ import { NAME } from "../lib/consts";
       href="https://cdn.jsdelivr.net/npm/katex@0.16.19/dist/katex.min.css"
       rel="stylesheet"
     />
-    <title>{NAME}</title>
+    <title>{DISPLAY_NAME}</title>
   </head>
   <body>
     <Topbar />

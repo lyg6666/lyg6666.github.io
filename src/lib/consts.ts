@@ -4,6 +4,7 @@ import config from "../../config.json";
 
 const configSchema = z.object({
   name: z.string(),
+  display_name: z.string().optional(),
   sub_title: z.string(),
   links: z.array(
     z.object({
@@ -34,6 +35,7 @@ const configSchema = z.object({
 const typedSchema = configSchema.parse(config);
 
 export const NAME = typedSchema.name;
+export const DISPLAY_NAME = typedSchema.display_name ?? NAME;
 export const SUB_TITLE = typedSchema.sub_title;
 export const LINKS: LinkItem[] = typedSchema.links;
 export const BIO_TEXT = typedSchema.bio_text;
